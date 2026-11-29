@@ -1,4 +1,4 @@
-# PACSEARCH
+# PSEARCH
 
 ### Description
 
@@ -15,7 +15,7 @@ After this, reruning compile.py will output a bash script with your protocol inc
 
 \*Note2: multiple package managers can be searched simultaniusly for egz: -ps or -p -s
 
-`pacsearch [PROTOCOL] -K=[SEARCH_PHRASE] [ADDITIONAL_OPTIONS]`
+`pserch [PROTOCOL] -K=[SEARCH_PHRASE] [ADDITIONAL_OPTIONS]`
 
 - PROTOCOL
   - `-a --all` search every package manager
@@ -29,7 +29,7 @@ After this, reruning compile.py will output a bash script with your protocol inc
   - `-E=[filename] --error=[filename]` filename defines the outfile for errors
   - `-M --mute` Doesn't output to stdout, only if chosen to file
 - Egzample
-  - `pacsearch -spM -K=kitty -O=out.log`
+  - `pserch -spM -K=kitty -O=out.log`
   - `cat out.log` ->
     `{
 pacman:[

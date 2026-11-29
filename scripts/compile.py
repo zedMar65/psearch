@@ -6,7 +6,7 @@ from bompile import bompile
 
 DIR_PATH = os.path.dirname(os.path.realpath(__file__))
 SCRIPT_PATH = os.path.join(DIR_PATH, "template.sh")
-OUT_PATH = os.path.join(DIR_PATH, "../out/pacsearch.sh")
+OUT_PATH = os.path.join(DIR_PATH, "../out/psearch.sh")
 PRO_PATH = os.path.join(DIR_PATH, "../protocols.json")
 
 with open(PRO_PATH, 'r') as f:
