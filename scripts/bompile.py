@@ -5,7 +5,7 @@ import os
 
 INFO = True
 LOGS = False
-WARNINGS = False
+WARNINGS = True
 
 def log(msg, prot="i") -> None:
     match prot:
@@ -28,7 +28,6 @@ def bompile(template_path, ARGS, out_path = None) -> str:
             line_num += 1
             if fnmatch.fnmatch(line, "*!{_*_}*"):
                 arg = line.split("_")[1]
-                log(arg)
                 if arg in ARGS.keys():
                     script_buf += ARGS[arg]
                 else:

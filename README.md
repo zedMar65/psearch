@@ -55,6 +55,6 @@ This branch currently supports only:
 
 ### ToDo:
 
-- Add commas between individual json list items to make it fully supported [ ]
+- Add commas between individual json list items to make it fully supported [x]
 - Add deployability to bin/ [ ]
 - Add deployment line to compile python [ ]

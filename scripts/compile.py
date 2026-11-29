@@ -4,16 +4,6 @@ import os
 
 from bompile import bompile
 
-WARNINGS = True
-LOGS = True
-INFO = True
-#WARNING: $KEYWORD PART IS SUPER PRONE TO INJECTIONS, USE ONLY WITH PROPPERLY CONFIGURED PERMISIONS
-#PROTOCOLS = {
-#    "pacman": "pacman -aQqs $KEYWORD",
-#    "flatpak": "flatpak list --columns=application | grep $KEYWORD", 
-#    "snap": "snap list | grep $KEYWORD | awk 'NR > 1 {print $1}'"
-#}
-
 DIR_PATH = os.path.dirname(os.path.realpath(__file__))
 SCRIPT_PATH = os.path.join(DIR_PATH, "template.sh")
 OUT_PATH = os.path.join(DIR_PATH, "../out/pacsearch.sh")
@@ -33,7 +23,7 @@ ARGS={
     "find":
     ''.join([f"if (( ( $FLAG_{key} & $FLAGS ) == $FLAG_{key} ));\
         then\necho {key}:[ >> $RES_F\n\
-        {PROTOCOLS[key]} 1>> $RES_F 2> $ERR_F &\
+        {PROTOCOLS[key]} | sed 's/$/,/' 1>> $RES_F 2> $ERR_F &\
         \nspinner $! \"{key} \"\n wait $!\
         \necho ], >> $RES_F\n\
         \nfi\n" for key in PROTOCOLS.keys()])
