@@ -1,7 +1,6 @@
 #!/bin/python
 
 import fnmatch
-import os
 
 INFO = True
 LOGS = False
