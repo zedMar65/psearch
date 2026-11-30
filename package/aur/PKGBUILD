@@ -6,11 +6,11 @@ pkgdesc="Searches for packages in multiple package managers, saves data in JSON"
 arch=('x86_64' 'aarch64')
 url="https://github.com/zedMar65/psearch"
 license=('GPL')
-# TODO:
 depends=('bash' 'coreutils')
 makedepends=('python')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('3d30d817395ad35c27bdb8ea18cfe78e0c1bb31e96dfb5eee1e414d9a47b3b85')
+#TODO: automate via github
+sha256sums=('6eb8e5866e9921da3274e5ba6e46fc24ce09657ddd5dca12275db2e13a40896f')
 
 build() {
     cd "$srcdir/$pkgname-$pkgver"
