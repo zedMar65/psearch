@@ -1,6 +1,6 @@
 # Maintainer: Nastya Femwoy <na5t1a.contacts@gmail.com>
 pkgname=psearch
-pkgver=0.0.1
+pkgver=0.0.3
 pkgrel=1
 pkgdesc="Searches for packages in multiple package managers, saves data in JSON"
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ license=('GPL')
 depends=('bash' 'coreutils')
 makedepends=('python')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('956cdcbf34f99b7dc26bb2a3a024d6532066b4a7b41b6c74caeb124c6db1655a')
+sha256sums=('3d30d817395ad35c27bdb8ea18cfe78e0c1bb31e96dfb5eee1e414d9a47b3b85')
 
 build() {
     cd "$srcdir/$pkgname-$pkgver"

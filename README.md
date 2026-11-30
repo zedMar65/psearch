@@ -56,6 +56,8 @@ This branch currently supports only:
 ### ToDo:
 
 - Add commas between individual json list items to make it fully supported [ X ]
+- Add deployment line to compile python [ X ]
 - Add deployability to aur [ ]
-- Add deployment line to compile python [ ]
+- Fix error piping on failed querry [ ]
+- Add support for spaces in keyword searches
 - Add support for more package managers [ ]

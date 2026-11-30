@@ -1,6 +1,6 @@
 {
   "comment_": "$KEYWORD is prone to injection attacks, do not use without setting propper file permisions PLEASE",
-  "pacman": "pacman -Qqs $KEYWORD",
-  "flatpak": "flatpak list --columns=application | grep $KEYWORD",
-  "snap": "snap list | grep $KEYWORD | awk 'NR > 1 {print $1}'"
+  "pacman": "pacman -Qqs \"$KEYWORD\"",
+  "flatpak": "flatpak list --columns=application | grep \"$KEYWORD\"",
+  "snap": "snap list | grep \"$KEYWORD\" | awk 'NR > 1 {print $1}'"
 }
