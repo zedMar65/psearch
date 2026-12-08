@@ -27,6 +27,7 @@ jobs:
           git clone -b $BRANCH_NAME https://github.com/zedMar65/psearch.git
           PKGVER=${PKGVER_V#*v}
           echo "Compiling $PKGNAME-$PKGVER"
+          ls .
           cd "$PKGNAME"
           python src/compile.py
 
