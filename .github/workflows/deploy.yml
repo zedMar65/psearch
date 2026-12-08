@@ -21,7 +21,7 @@ jobs:
           TAG_NAME: ${{ github.event.release.tag_name }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          $val=$(gh release view $TAG_NAME --json assets --jq '.assets[] | {name: .name, digest: .digest}')
+          val=$(gh release view $TAG_NAME --json assets --jq '.assets[] | {name: .name, digest: .digest}')
           echo "Found hash $val"
           echo "sha=$val" >> "$GITHUB_OUTPUT"
       - name: Precompilation
