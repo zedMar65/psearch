@@ -1,27 +1,14 @@
-name: deploy compilation for packaging
-
-
+name: Deploy
 on:
-  release:
-    types: 
-      - published
+  push:
     tags:
       - 'v*.*.*'
-    branches:
-      - 'master'
 
 jobs:
-  deploy:
+
+  build_aur:
     runs-on: ubuntu-latest
-
     steps:
-
-      - name: Dump github context
-        run:   echo "$GITHUB_CONTEXT"
-        shell: bash
-        env:
-          GITHUB_CONTEXT: ${{ toJson(github) }}
-
       - name: Get release asset digest
         id: digest
         env:
@@ -31,18 +18,21 @@ jobs:
           GIT_HASH: ${{ github.sha }}
         run: |
           val=$GIT_HASH
-          echo Found hash $val
           echo "sha=$val" >> "$GITHUB_OUTPUT"
 
-      - name: Precompilation
+      - name: Compile
         env:
+          BRANCH_NAME: ${{ github.ref_name }}
           HASH: ${{ steps.digest.outputs.sha }}
           PKGNAME: ${{ github.event.repository.name }}
-        with:
-          apt: makepkg python
         run: |
-          PKGVER=${PKGVER_V#*v}
-          echo "Compiling $PKGNAME-$PKGVER with hash"
+          sudo apt install makepkg
+          sudo apt install python3
+          git clone --depth 1 --branch "$BRANCH_NAME" \
+            "https://github.com/zedMar65/$PKGNAME.git" /tmp/repo-$$
+          git -C /tmp/repo-$$ archive HEAD package/aur/PKGBUILD | tar xO > PKGBUILD
+          rm -rf /tmp/repo-$$
+          PKGVER=${BRANCH_NAME#*v}
+          echo "Compiling $PKGNAME-$BRANCH_NAME with hash"
           echo "$HASH"
           makepkg -c _sha256=$HASH _pkgname=$PKGNAME _pgkver=$PKGVER         
-
