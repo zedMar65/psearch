@@ -12,17 +12,27 @@ on:
       - 'dev'
 
 jobs:
-  deploy:
+  test:
     runs-on: ubuntu-latest
-
     steps:
-
-      - name: Dump github context
-        run:   echo "$GITHUB_CONTEXT"
-        shell: bash
+      - name: Run test
+        id: test
         env:
-          GITHUB_CONTEXT: ${{ toJson(github) }}
-
+          GH_REPO: ${{ github.repository }}
+          TAG_NAME: ${{ github.event.release.tag_name }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BRANCH_NAME: ${{ github.ref }}
+        run: |
+          sudo apt install python3
+          git clone -b $BRANCH_NAME https://github.com/zedMar65/psearch.git
+          PKGVER=${PKGVER_V#*v}
+          echo "Compiling $PKGNAME-$PKGVER"
+          cd "$PKGNAME"
+          python src/compile.py
+  build_deploy_aur:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
       - name: Get release asset digest
         id: digest
         env:
@@ -32,18 +42,17 @@ jobs:
           GIT_HASH: ${{ github.sha }}
         run: |
           val=$GIT_HASH
-          echo Found hash $val
           echo "sha=$val" >> "$GITHUB_OUTPUT"
 
-      - name: Precompilation
+      - name: Compile
         env:
           HASH: ${{ steps.digest.outputs.sha }}
           PKGNAME: ${{ github.event.repository.name }}
         run: |
           sudo apt install makepkg
           sudo apt install python3
+          git archive --remote=ssh://host/pathto/repo.git HEAD README.md | tar xO
           PKGVER=${PKGVER_V#*v}
           echo "Compiling $PKGNAME-$PKGVER with hash"
           echo "$HASH"
           makepkg -c _sha256=$HASH _pkgname=$PKGNAME _pgkver=$PKGVER         
-
