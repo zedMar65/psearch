@@ -15,20 +15,31 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+
+      - name: Dump github context
+        run:   echo "$GITHUB_CONTEXT"
+        shell: bash
+        env:
+          GITHUB_CONTEXT: ${{ toJson(github) }}
+
       - name: Get release asset digest
         id: digest
         env:
+          GH_REPO: ${{ github.repository }}
           TAG_NAME: ${{ github.event.release.tag_name }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GIT_HASH: ${{ github.sha }}
         run: |
-          val=$(gh release view $TAG_NAME --json assets --jq '.assets[] | {name: .name, digest: .digest}')
-          echo "Found hash $val"
+          val=$GIT_HASH
+          echo Found hash $val
           echo "sha=$val" >> "$GITHUB_OUTPUT"
+
       - name: Precompilation
         env:
           HASH: ${{ steps.digest.outputs.sha }}
           PKGNAME: ${{ github.event.repository.name }}
-          PKGVER_V: ${{ github.event.release.tag_name }}
+        with:
+          apt: makepkg python
         run: |
           PKGVER=${PKGVER_V#*v}
           echo "Compiling $PKGNAME-$PKGVER with hash"
