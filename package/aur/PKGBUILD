@@ -1,0 +1,23 @@
+# Maintainer: Nastya Femwoy <na5t1a.contacts@gmail.com>
+pkgname=$_pkgname
+pkgver=$_pgkver
+pkgrel=1
+pkgdesc="Searches for packages in multiple package managers, saves data in JSON"
+arch=('x86_64' 'aarch64')
+url="https://github.com/zedMar65/psearch"
+license=('GPL')
+depends=('bash' 'coreutils')
+makedepends=('python')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
+sha256sums=("$_sha256")
+
+build() {
+    cd "$srcdir/$pkgname-$pkgver"
+    python src/compile.py
+}
+
+package() {
+    cd "$srcdir/$pkgname-$pkgver"
+    install -Dm755 out/psearch.sh "$pkgdir/usr/bin/$pkgname"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
