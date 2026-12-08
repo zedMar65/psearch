@@ -29,6 +29,9 @@ jobs:
           echo "Compiling $PKGNAME-$PKGVER"
           cd "$PKGNAME"
           python src/compile.py
+
+
+
   build_deploy_aur:
     needs: test
     runs-on: ubuntu-latest
@@ -46,12 +49,13 @@ jobs:
 
       - name: Compile
         env:
+          BRANCH_NAME: ${{ github.ref }}
           HASH: ${{ steps.digest.outputs.sha }}
           PKGNAME: ${{ github.event.repository.name }}
         run: |
           sudo apt install makepkg
           sudo apt install python3
-          git archive --remote=ssh://host/pathto/repo.git HEAD README.md | tar xO
+          git archive -b $BRANCH_NAME --remote=https://github.com/zedMar65/$PKGNAME.git HEAD package/aur/PKGBUILD | tar xO
           PKGVER=${PKGVER_V#*v}
           echo "Compiling $PKGNAME-$PKGVER with hash"
           echo "$HASH"
