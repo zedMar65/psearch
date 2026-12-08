@@ -39,9 +39,9 @@ jobs:
         env:
           HASH: ${{ steps.digest.outputs.sha }}
           PKGNAME: ${{ github.event.repository.name }}
-        with:
-          apt: makepkg python
         run: |
+          sudo apt install makepkg
+          sudo apt install python
           PKGVER=${PKGVER_V#*v}
           echo "Compiling $PKGNAME-$PKGVER with hash"
           echo "$HASH"
