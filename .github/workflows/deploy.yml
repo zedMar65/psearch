@@ -9,6 +9,7 @@ on:
       - 'v*.*.*'
     branches:
       - 'master'
+      - 'dev'
 
 jobs:
   deploy:
