@@ -28,6 +28,7 @@ jobs:
           PKGVER=${PKGVER_V#*v}
           echo "Compiling $PKGNAME-$PKGVER"
           ls .
+          echo $PKGNAME
           cd "$PKGNAME"
           python src/compile.py
 
