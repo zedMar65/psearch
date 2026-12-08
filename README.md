@@ -58,6 +58,8 @@ This branch currently supports only:
 - Add commas between individual json list items to make it fully supported [ X ]
 - Add deployment line to compile python [ X ]
 - Add deployability to aur [ ]
+- Add github actions pipeline [ ]
+- Add blank output removal, help flag etc... [ ]
 - Fix error piping on failed querry [ ]
 - Add support for spaces in keyword searches
 - Add support for more package managers [ ]
