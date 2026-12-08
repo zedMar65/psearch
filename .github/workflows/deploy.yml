@@ -41,7 +41,7 @@ jobs:
           PKGNAME: ${{ github.event.repository.name }}
         run: |
           sudo apt install makepkg
-          sudo apt install python
+          sudo apt install python3
           PKGVER=${PKGVER_V#*v}
           echo "Compiling $PKGNAME-$PKGVER with hash"
           echo "$HASH"
