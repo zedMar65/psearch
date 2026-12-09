@@ -28,7 +28,8 @@ jobs:
         run: |
           sudo apt install makepkg
           sudo apt install python3
-          git archive -b $BRANCH_NAME --remote=https://github.com/zedMar65/$PKGNAME.git HEAD package/aur/PKGBUILD | tar xO
+          curl -L "https://github.com/zedMar65/${PKGNAME}/archive/refs/heads/${BRANCH_NAME}.tar.gz" \
+          | tar xzO --wildcards "*/package/aur/PKGBUILD"
           PKGVER=${PKGVER_V#*v}
           echo "Compiling $PKGNAME-$PKGVER with hash"
           echo "$HASH"
