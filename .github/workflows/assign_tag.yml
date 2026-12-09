@@ -6,7 +6,7 @@ on:
 jobs:
   assign tag:
     runs-on: ubuntu-latest
-    if: "contains(github.event.head_commit.message, 'deploy application')"
+    if: "contains(github.event.head_commit.message, 'deploy')"
     steps:
       - name: Checkout repository
         uses: actions/checkout@v2
