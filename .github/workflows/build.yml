@@ -33,6 +33,6 @@ jobs:
           git -C /tmp/repo-$$ archive HEAD package/aur/PKGBUILD | tar xO > PKGBUILD
           rm -rf /tmp/repo-$$
           PKGVER=${PKGVER_V#*v}
-          echo "Compiling $PKGNAME-$PKGVER with hash"
+          echo "Compiling $PKGNAME-$BRANCH_NAME with hash"
           echo "$HASH"
           makepkg -c _sha256=$HASH _pkgname=$PKGNAME _pgkver=$PKGVER         
