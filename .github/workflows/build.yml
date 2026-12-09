@@ -28,10 +28,11 @@ jobs:
         run: |
           sudo apt install makepkg
           sudo apt install python3
-          curl -L "https://github.com/zedMar65/${PKGNAME}/archive/refs/heads/${BRANCH_NAME}.tar.gz" \
-          | tar xzO --wildcards "*/package/aur/PKGBUILD"
+          git clone --depth 1 --branch "$BRANCH_NAME" \
+            "https://github.com/zedMar65/$PKGNAME.git" /tmp/repo-$$
+          git -C /tmp/repo-$$ archive HEAD package/aur/PKGBUILD | tar xO > PKGBUILD
+          rm -rf /tmp/repo-$$
           PKGVER=${PKGVER_V#*v}
           echo "Compiling $PKGNAME-$PKGVER with hash"
           echo "$HASH"
           makepkg -c _sha256=$HASH _pkgname=$PKGNAME _pgkver=$PKGVER         
-
