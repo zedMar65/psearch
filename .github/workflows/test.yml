@@ -1,12 +1,14 @@
 name: Run tests
 
 on:
+  workflow_run:
+    workflows: [Deploy]
+    types:
+      - requested
   push:
-    branches:
-      - 'master'
-      - 'test'
     tags:
-      - 'v*_test'
+      - 'alpha_v*.*.*'
+      - 'v*.*.*'
 
 jobs:
   test:
@@ -22,8 +24,8 @@ jobs:
           PKGNAME: ${{ github.event.repository.name }}
         run: |
           sudo apt install python3
-          git clone -b $BRANCH_NAME https://github.com/zedMar65/psearch.git
+          git clone -b $BRANCH_NAME https://github.com/zedMar65/$PKGNAME.git
           PKGVER=${PKGVER_V#*v}
-          echo "Compiling $PKGNAME-$PKGVER"
+          echo "Compiling $PKGNAME-$BRANCH_NAME"
           cd "$PKGNAME"
           python src/compile.py

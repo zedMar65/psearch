@@ -1,15 +1,12 @@
-name: deploy compilation for packaging
+name: Deploy
 on:
-  release:
-    types: 
-      - published
+  push:
     tags:
       - 'v*.*.*'
-    branches:
-      - 'master'
 
 jobs:
-  build_deploy_aur:
+
+  build_aur:
     runs-on: ubuntu-latest
     steps:
       - name: Get release asset digest
@@ -31,8 +28,11 @@ jobs:
         run: |
           sudo apt install makepkg
           sudo apt install python3
-          git archive -b $BRANCH_NAME --remote=https://github.com/zedMar65/$PKGNAME.git HEAD package/aur/PKGBUILD | tar xO
-          PKGVER=${PKGVER_V#*v}
-          echo "Compiling $PKGNAME-$PKGVER with hash"
+          git clone --depth 1 --branch "$BRANCH_NAME" \
+            "https://github.com/zedMar65/$PKGNAME.git" /tmp/repo-$$
+          git -C /tmp/repo-$$ archive HEAD package/aur/PKGBUILD | tar xO > PKGBUILD
+          rm -rf /tmp/repo-$$
+          PKGVER=${BRANCH_NAME#*v}
+          echo "Compiling $PKGNAME-$BRANCH_NAME with hash"
           echo "$HASH"
           makepkg -c _sha256=$HASH _pkgname=$PKGNAME _pgkver=$PKGVER         
