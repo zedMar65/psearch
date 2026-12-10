@@ -36,9 +36,10 @@ jobs:
           fi
           NEW_TAG="${VERSION_PREFIX}${VERSION_MAJOR_MINOR}.${VERSION_PATCH}"
           echo "Generated new tag: $NEW_TAG"
-          echo meow
           echo "NEW_TAG=$NEW_TAG" >> $GITHUB_ENV
       - name: Push Git Tag
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "GitHub Actions"
           git config user.email "github-actions@users.noreply.github.com"
