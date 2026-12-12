@@ -6,7 +6,7 @@ on:
 
 jobs:
 
-  build_deploy_aur:
+  build_aur:
     runs-on: ubuntu-latest
     steps:
       - name: Get release asset digest
@@ -32,7 +32,7 @@ jobs:
             "https://github.com/zedMar65/$PKGNAME.git" /tmp/repo-$$
           git -C /tmp/repo-$$ archive HEAD package/aur/PKGBUILD | tar xO > PKGBUILD
           rm -rf /tmp/repo-$$
-          PKGVER=${PKGVER_V#*v}
+          PKGVER=${BRANCH_NAME#*v}
           echo "Compiling $PKGNAME-$BRANCH_NAME with hash"
           echo "$HASH"
           makepkg -c _sha256=$HASH _pkgname=$PKGNAME _pgkver=$PKGVER         

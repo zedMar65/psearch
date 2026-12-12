@@ -1,0 +1,47 @@
+name: Assign Tag
+
+on:
+  push:
+    branches:
+      - master
+      - test
+jobs:
+  assign_tag:
+    runs-on: ubuntu-latest
+    if: "contains(github.event.head_commit.message, 'deploy')"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v2
+        with:
+            fetch-depth: '0'
+      - name: Generate Git Tag
+        id: generate_tag
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BRANCH_NAME: ${{ github.ref_name }}
+        run: |
+          ls .
+          if [ "$BRANCH_NAME" = "master" ]; then
+              VERSION_PREFIX="v"
+          else
+              VERSION_PREFIX="alpha_v"
+          fi
+
+          VERSION_MAJOR_MINOR="0.1"
+          VERSION_PATCH=$(git tag --list "${VERSION_PREFIX}${VERSION_MAJOR_MINOR}.*" --sort=-version:refname | head -n 1 | grep -oE '[0-9]+$')
+          if [ -z "$VERSION_PATCH" ]; then
+            VERSION_PATCH=0
+          else
+            VERSION_PATCH=$((VERSION_PATCH + 1))
+          fi
+          NEW_TAG="${VERSION_PREFIX}${VERSION_MAJOR_MINOR}.${VERSION_PATCH}"
+          echo "Generated new tag: $NEW_TAG"
+          echo "NEW_TAG=$NEW_TAG" >> $GITHUB_ENV
+      - name: Push Git Tag
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "GitHub Actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git tag $NEW_TAG
+          git push origin $NEW_TAG
