@@ -6,11 +6,8 @@ on:
     types:
       - requested
   push:
-    branches:
-      - 'master'
-      - 'test'
     tags:
-      - 'v*_test'
+      - 'alpha_v*.*.*'
       - 'v*.*.*'
 
 jobs:
@@ -29,6 +26,6 @@ jobs:
           sudo apt install python3
           git clone -b $BRANCH_NAME https://github.com/zedMar65/$PKGNAME.git
           PKGVER=${PKGVER_V#*v}
-          echo "Compiling $PKGNAME-$PKGVER"
+          echo "Compiling $PKGNAME-$BRANCH_NAME"
           cd "$PKGNAME"
           python src/compile.py
